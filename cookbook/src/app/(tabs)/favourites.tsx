@@ -1,10 +1,13 @@
+import SafeAreaView from '@/components/SafeAreaView'
 import { View, Text } from 'react-native'
 
 const favourites = () => {
   return (
-    <View>
-      <Text>favourites</Text>
-    </View>
+    <SafeAreaView>
+        <View>
+          <Text>This is favourites Screen.</Text>
+        </View>
+      </SafeAreaView>
   )
 }
 

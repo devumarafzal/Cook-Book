@@ -10,7 +10,21 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Start the backend from the `backend` directory:
+
+   ```bash
+   npm install
+   npm run server
+   ```
+
+   The API listens on port `3001` by default. Android emulators use
+   `http://10.0.2.2:3001/api` to reach the development machine. For an iOS
+   simulator, web, or a physical device, set `EXPO_PUBLIC_API_URL` in
+   `cookbook/.env` to the appropriate reachable URL (for example,
+   `http://localhost:3001/api` for an iOS simulator or
+   `http://<computer-LAN-IP>:3001/api` for a physical device).
+
+3. Start the app
 
    ```bash
    npx expo start

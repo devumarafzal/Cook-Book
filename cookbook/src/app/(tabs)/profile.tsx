@@ -1,10 +1,13 @@
+import SafeAreaView from '@/components/SafeAreaView'
 import { View, Text } from 'react-native'
 
 const profile = () => {
   return (
-    <View>
-      <Text>profile</Text>
-    </View>
+    <SafeAreaView>
+        <View>
+          <Text>This is profile Screen.</Text>
+        </View>
+      </SafeAreaView>
   )
 }
 

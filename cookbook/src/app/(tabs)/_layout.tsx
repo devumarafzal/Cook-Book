@@ -9,7 +9,7 @@ export default function TabsLayout() {
         return null;
     }
 
-    if (isSignedIn) {
+    if (!isSignedIn) {
         return <Redirect href={"/(auth)/sign-in"}/>
     }
 
