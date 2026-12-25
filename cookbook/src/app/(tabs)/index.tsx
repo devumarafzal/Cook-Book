@@ -19,7 +19,7 @@ export default function HomeScreen() {
   };
 
   const handleNavigation = (id: string) => {
-    // router.push(`/detail/${id}`)
+    router.push({ pathname: "/detail/[id]", params: { id } });
   }
 
   useEffect(() => {
@@ -89,7 +89,7 @@ export default function HomeScreen() {
             </ScrollView>
         </View>
         <View className="mt-6">
-            <Text className="text-cod-gray font-semibold text-[1.25rem] ">All Recipes</Text>
+            <Text className="text-cod-gray font-semibold text-[1.25rem] mb-4">All Recipes</Text>
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{
               gap: 18, 
             }}>

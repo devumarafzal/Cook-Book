@@ -6,11 +6,11 @@ import { View, Text, Pressable, Image } from "react-native";
 const VerticalCard = ({ recipe }: { recipe: IRecipe }) => {
   const router = useRouter();
   const handleNavigation = (id: string) => {
-    // router.push(`/detail/${id}`)
+    router.push({ pathname: "/detail/[id]", params: { id } });
   };
   return (
     <Pressable
-      className="flex flex-row gap-4 items-center border border-cavern-pink rounded-2xl bg-white mt-4"
+      className="flex flex-row gap-2 items-center border border-cavern-pink rounded-2xl bg-white"
       onPress={() => handleNavigation(String(recipe.id))}
     >
       <Image

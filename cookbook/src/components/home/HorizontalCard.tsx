@@ -6,7 +6,7 @@ import FontAwesome from "@react-native-vector-icons/fontawesome";
 const HorizontalCard = ({ recipe }: { recipe: IRecipe }) => {
   const router = useRouter();
   const handleNavigation = (id: string) => {
-    // router.push(`/detail/${id}`)
+    router.push({ pathname: "/detail/[id]", params: { id } });
   };
   return (
     <Pressable
