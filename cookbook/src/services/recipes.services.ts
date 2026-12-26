@@ -17,7 +17,7 @@ const fetchAllRecipes = async () => {
 
 const FetchAddToFavourites = async (requestPayload: IAddToFavourite) => {
   try {
-    const url = `${BASE_URL}add-to-fav`;
+    const url = `${BASE_URL}/add-to-fav`;
     const { userId, recipeId, title, image, cookTime, servings, description } =
       requestPayload || {};
     const payload = {
@@ -35,11 +35,17 @@ const FetchAddToFavourites = async (requestPayload: IAddToFavourite) => {
       body: JSON.stringify(payload),
     });
 
-    const data = await response.json;
+    if (!response.ok) {
+      const errorBody = await response.text();
+      throw new Error(
+        `Failed to add favourite (${response.status}): ${errorBody}`,
+      );
+    }
 
-    return data;
+    return await response.json();
   } catch (error) {
     console.log("Error while adding to  favourites", error);
+    throw error;
   }
 };
 

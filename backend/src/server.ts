@@ -32,7 +32,7 @@ app.post("/api/add-to-fav", async (req, res) => {
       req.body || {};
 
     if (!userId || !recipeId || !title) {
-      return res.send(400).json({ error: "Missing required fields" });
+      return res.status(400).json({ error: "Missing required fields" });
     }
     const newFavourites = await db
       .insert(favouritesTable)
