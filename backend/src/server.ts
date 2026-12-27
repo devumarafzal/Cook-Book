@@ -88,7 +88,7 @@ app.get("/api/detail/:recipeId", async (req, res) => {
 });
 
 //delete user fav recipe
-app.delete("api/delete-favourites/:userId/:recipeId", async (req, res) => {
+app.delete("/api/delete-favourites/:userId/:recipeId", async (req, res) => {
   try {
     const { userId, recipeId } = req.params || {};
     await db

@@ -85,9 +85,33 @@ const fetchRecipesDetail = async (recipeId: string): Promise<IRecipe | null> => 
   return (parsedData.recipeDetail[0] as IRecipe | undefined) ?? null;
 };
 
+const fetchDeleteFavourites = async (userId: string, recipeId: number) => {
+  try {
+    const url = `${BASE_URL}/delete-favourites/${userId}/${Number(recipeId)}`;
+    const response = await fetch(url, {
+      method: "DELETE",
+    });
+    const responseBody = await response.text();
+
+    if (!response.ok) {
+      throw new Error(
+        `Failed to delete favourite (${response.status}): ${responseBody}`,
+      );
+    }
+
+    return responseBody
+      ? convertKeysToCamelCase(JSON.parse(responseBody))
+      : null;
+  } catch (error) {
+    console.log("Error while fetching deleting recipe", error);
+    throw error;
+  }
+};
+
 export {
   fetchAllRecipes,
   FetchAddToFavourites,
   fetchUserFavouriteRecipes,
   fetchRecipesDetail,
+  fetchDeleteFavourites
 };
